@@ -18,10 +18,10 @@ plt.rcParams.update({'font.family':font, 'font.size':10.5, 'axes.labelsize':11.5
                      'axes.labelweight':'bold', 'mathtext.fontset':'stix', 'svg.fonttype':'path'})
 fig,(a,b) = plt.subplots(1,2,figsize=(7.10,2.78),gridspec_kw={'width_ratios':[3.45,1.18]})
 fig.subplots_adjust(left=.085,right=.987,top=.838,bottom=.207,wspace=.265)
-navy,light = '#0B3D75','#80BBD8'
+navy,orange = '#0B3D75','#D35400'
 x = np.arange(5,100,10)
 for i,(tag,name,fill,edge) in enumerate([('mean_pct','Mean search',navy,navy),
-                                       ('q10_pct',r'Embedded $\mathbf{q}_{\mathbf{10}}$ search',light,'#397BA0')]):
+                                       ('q10_pct',r'Embedded $\mathbf{q}_{\mathbf{10}}$ search',orange,'#A04000')]):
     v = table[tag].values
     a.bar(x + (i-.5)*4.25, v[:10],width=4.08, label=name, color=fill,edgecolor=edge,linewidth=.45,zorder=3)
     b.bar(i,v[10],width=.73,color=fill,edgecolor=edge,linewidth=.45,zorder=3)
@@ -36,9 +36,11 @@ a.set_xlabel(r'Equivalent initiation time, $t_{\mathrm{eq}}$ (years)',labelpad=5
 b.set(xlim=(-.62,1.62),ylim=(0,60),yticks=np.arange(0,61,10))
 b.set_xticks([0,1],['Mean',r'$q_{10}$'])
 b.set_xlabel('At 100 years',labelpad=5)
-a.legend(loc='lower center', bbox_to_anchor=(.5,1.01),ncol=2,frameon=False,prop={'weight':'bold','size':10.6},
-         handlelength=1.25,handleheight=.85,handletextpad=.5,borderpad=.1,columnspacing=1.9)
-b.text(.5,1.07,'Share at the cap (%)',transform=b.transAxes,fontsize=10.6,fontweight='bold',ha='center')
+a.legend(loc='upper right',frameon=False,prop={'weight':'bold','size':9.4},
+         handlelength=1.2,handletextpad=.45)
+b.set_title('Share at the cap (%)',fontsize=10.6,fontweight='bold',pad=6)
+a.text(-.12,1.08,'(c)',transform=a.transAxes,fontsize=13,fontweight='bold',va='bottom')
+fig.subplots_adjust(left=.085,right=.987,top=.86,bottom=.207,wspace=.265)
 for suffix in ['svg','png']:
     fig.savefig(ROOT/f'R2_saturation.{suffix}',dpi=600,facecolor='white')
 plt.close(fig)
