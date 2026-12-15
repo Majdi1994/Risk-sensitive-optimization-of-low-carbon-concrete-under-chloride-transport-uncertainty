@@ -1,8 +1,29 @@
-# Reproducible Analyses
+﻿# Risk-sensitive optimization of low-carbon concrete under chloride transport uncertainty
 
-Companion code and data for *Risk-sensitive optimization of low-carbon concrete under chloride transport uncertainty*. Released under the MIT License (`LICENSE`).
+Companion code and data for RINENG-D-26-22448. Public repository: https://github.com/Majdi1994/Risk-sensitive-optimization-of-low-carbon-concrete-under-chloride-transport-uncertainty. Released under the MIT License (`LICENSE`).
 
-The reported numbers are produced by `code/run_paper.py`. Every script reads and writes inside this folder. Public repository: https://github.com/Majdi1994/Risk-sensitive-optimization-of-low-carbon-concrete-under-chloride-transport-uncertainty
+## Revision 2 checks (start here)
+
+The R2 editorial package reproduces the revision tables and Figure 4c from the archived candidate pools without retraining the model or re-running NSGA-II:
+
+```bash
+cd r2
+python -m pip install -r requirements.txt
+python run_all.py
+```
+
+A complete run ends with `All R2 checks passed.` Details, expected magnitudes (55.5%, 38.7%, 13.2%, Table D.4 shares), and file inventory are in [`r2/README.md`](r2/README.md).
+
+| Path | Role |
+|---|---|
+| `r2/run_all.py` | R2 entry point |
+| `r2/rescore.py`, `r2/r2_additive_saturation_d4.py`, `r2/plot_histogram.py`, `r2/r2_adverse_and_saturation_audit.py` | R2 scripts |
+| `r2/rev2_matched_nsga2_pools.csv` | Archived matched search pools |
+| `r2/SHA256SUMS` | Checksums for the three provenance inputs |
+
+## Parent study archive (R1 full pipeline)
+
+The remainder of this repository is the full modelling and search archive. The historical entry point remains `code/run_paper.py`.
 
 ## Data
 
@@ -34,7 +55,7 @@ pip install -r requirements.txt
 python code/run_paper.py
 ```
 
-That single command is the only entry point. It runs the validation, the search, the audits, the cross-law rescore, Figure 6, the workflow and carbon figures, the graphical abstract, and the remaining figures. Tables are written to `outputs/`. Figures are written to `figures/`. The deposited `figures/` folder contains only a placeholder. The figures are written there when `code/run_paper.py` or `code/regenerate_figures.py` is run; they are not pre-rendered in this ZIP. The validation loads `data/ngb_checkpoint.pkl` and writes the scoring model to `outputs/rev2_production_ngb.joblib`.
+That command is the parent-archive entry point for model training, search, and figure regeneration (R2 table checks use `r2/run_all.py` instead). It runs the validation, the search, the audits, the cross-law rescore, Figure 6, the workflow and carbon figures, the graphical abstract, and the remaining figures. Tables are written to `outputs/`. Figures are written to `figures/`. The deposited `figures/` folder contains only a placeholder. The figures are written there when `code/run_paper.py` or `code/regenerate_figures.py` is run; they are not pre-rendered in this ZIP. The validation loads `data/ngb_checkpoint.pkl` and writes the scoring model to `outputs/rev2_production_ngb.joblib`.
 
 `chloride_pipeline.py`, `initiation_physics.py`, and `plot_style.py` are imported by those steps. They are not launched on their own.
 

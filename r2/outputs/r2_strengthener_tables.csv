@@ -1,0 +1,2 @@
+analysis,seed_offset,mean_regret,q10_regret,delta,ci_low,ci_high,rel_red_pct,seeds_favor_q10,wilcoxon_p
+joint_adverse_independent_const_sigma_65mm,91000,1.6385954940183773,1.4214978252620312,-0.21709766875634584,-0.3418926510634079,-0.08812559841577995,13.249009261214962,22,0.0027663204818964005
