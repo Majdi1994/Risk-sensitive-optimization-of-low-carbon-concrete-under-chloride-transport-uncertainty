@@ -72,3 +72,15 @@ That command is the archive entry point for model training, search, and figure r
 `chloride_pipeline.py`, `initiation_physics.py`, and `plot_style.py` are imported by those steps. They are not launched on their own.
 
 The command prints the archived pooled leave-one-source-out diffusivity R² on n = 540 (~0.316). It also rescores the deposited fronts under production mu/sigma and constant sigma. Summary: `outputs/_cross_law_rescore/cross_law_rescore_summary.json`. Residual-dependence arms in `dependence_sensitivity.py` draw one residual array over each seed's 160-candidate union.
+
+## Revision 2 checks (R2)
+
+The self-contained revision-2 audit package lives in `r2_revision_checks/`. It rescores the archived matched candidate pools and regenerates Table D.4 / F.11 companions and Figure 4c without re-running NSGA-II.
+
+```bash
+cd r2_revision_checks
+pip install -r requirements.txt
+python run_all.py
+```
+
+A complete run ends with `All R2 checks passed.` Checksums for deposited inputs are listed in `r2_revision_checks/SHA256SUMS`.

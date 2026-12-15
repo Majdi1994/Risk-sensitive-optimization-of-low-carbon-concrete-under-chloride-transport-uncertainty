@@ -1,0 +1,136 @@
+{
+  "manuscript_rounding_seed42": {
+    "mean_teq": 77.14653360489076,
+    "q10_teq": 81.05948698292278,
+    "delta_mean_teq": 3.9129533780320145,
+    "mean_teq_q10": 25.80577882038584,
+    "q10_teq_q10": 27.580173698504844,
+    "recommended_report": "77.15 vs 81.06 y (delta 3.91); q10 teq 25.81 vs 27.58"
+  },
+  "m_range_candidates": {
+    "min": 0.2002901075525053,
+    "max": 0.3816208897410261,
+    "amplification_1_over_1_minus_m_min": 1.2504534574900927,
+    "amplification_1_over_1_minus_m_max": 1.6171309531804934
+  },
+  "sigma_diagnostics": {
+    "production_or_raw_sigma": {
+      "spearman_rho": -0.05758346374850728,
+      "p": 0.18150782486697126,
+      "n": 540
+    },
+    "fold_local_calibrated_sigma": {
+      "spearman_rho": -0.008395424461710228,
+      "p": 0.8456721390802654,
+      "n": 540
+    },
+    "source_or_fold_averaged": {
+      "spearman_rho": 0.14615384615384616,
+      "p": 0.48573138084553386,
+      "n_groups": 25,
+      "group_col": "fold"
+    },
+    "model_reference_simulation": {
+      "sd_log_sigma_raw": 0.409105138580531,
+      "oracle_rho_mean": 0.39593764295863193,
+      "oracle_rho_median": 0.3957958749130157,
+      "oracle_rho_p025": 0.32291619175518216,
+      "oracle_rho_p975": 0.4685436260553886,
+      "n_sims": 2000,
+      "note": "Simulated absolute Gaussian errors use each held-out prediction's raw sigma. The simulated correlations describe the assumed model. Power against weaker alternatives remains unassessed."
+    },
+    "F10_variable_minus_constant_pp": 16.949574425839117
+  },
+  "joint_adverse_corner": {
+    "mean_regret": 1.6385954940183773,
+    "q10_regret": 1.4214978252620312,
+    "delta": -0.21709766875634584,
+    "ci95": [
+      -0.3418926510634079,
+      -0.08812559841577995
+    ],
+    "rel_red_pct": 13.249009261214962,
+    "wilcoxon_p": 0.0027663204818964005,
+    "seeds_favor_q10": 22,
+    "n_seeds": 30,
+    "constant_sigma_value": 0.10356134698411765,
+    "setting": "independent + constant_sigma + 65 mm + 100 y cap + MC=4000",
+    "method": "fixed-front rescoring of 50 mm-generated candidates"
+  },
+  "teq_histogram_d3": {
+    "years": [
+      "[0,10)",
+      "[10,20)",
+      "[20,30)",
+      "[30,40)",
+      "[40,50)",
+      "[50,60)",
+      "[60,70)",
+      "[70,80)",
+      "[80,90)",
+      "[90,100)",
+      "100"
+    ],
+    "mean_count": [
+      116172,
+      91867,
+      69284,
+      55478,
+      45782,
+      38650,
+      33374,
+      29009,
+      25398,
+      22743,
+      432243
+    ],
+    "q10_count": [
+      80324,
+      76414,
+      63046,
+      52873,
+      44642,
+      38933,
+      33629,
+      30095,
+      26886,
+      24245,
+      488913
+    ],
+    "mean_pct": [
+      12.10125,
+      9.569479166666667,
+      7.217083333333333,
+      5.778958333333334,
+      4.768958333333333,
+      4.026041666666667,
+      3.4764583333333334,
+      3.0217708333333335,
+      2.645625,
+      2.3690625,
+      45.0253125
+    ],
+    "q10_pct": [
+      8.367083333333333,
+      7.959791666666667,
+      6.567291666666667,
+      5.507604166666667,
+      4.6502083333333335,
+      4.0555208333333335,
+      3.5030208333333333,
+      3.134895833333333,
+      2.800625,
+      2.525520833333333,
+      50.9284375
+    ],
+    "candidate_half_sat_mean": 0.36208333333333337,
+    "candidate_half_sat_q10": 0.5133333333333333,
+    "n_draws_per_arm": 960000
+  },
+  "saturation_decomposition_superseded_by_table_d4": {
+    "status": "superseded",
+    "use": "r2_additive_saturation_d4.py -> table_d4_additive.csv / Table D.4",
+    "seed_offset_production": 91000,
+    "note": "Do not cite offset-94000 conditional saturation rows; they are not in the R2 paper."
+  }
+}
