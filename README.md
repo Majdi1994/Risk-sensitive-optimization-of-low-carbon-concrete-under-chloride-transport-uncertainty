@@ -4,14 +4,16 @@ Companion code and data for RINENG-D-26-22448 (*Results in Engineering*). Public
 
 ## Reproduce the reported revision checks
 
+The revision-check scripts, Figure 4c files, and input checksums at the repository root are the same files as the editorial R2 package in `r2_revision_checks/`. The package instructions are in [`r2_revision_checks/README.md`](r2_revision_checks/README.md).
+
 From the repository root (Python 3.12 recommended):
 
 ```bash
-python -m pip install -r requirements.txt
+python -m pip install -r r2_revision_checks/requirements.txt
 python run_all.py
 ```
 
-A complete run ends with `All R2 checks passed.` It regenerates and verifies Table 4, Tables D.3–D.4, Tables F.10–F.11, and Figure 4c from the archived candidate pools. Model training and NSGA-II search are not re-run here.
+A complete run ends with `All R2 checks passed.` It regenerates and verifies Table 4, Tables D.3–D.4, Tables F.10–F.11, and Figure 4c from the archived candidate pools. Model training and NSGA-II search are not re-run here. The root `requirements.txt` remains the pin set for the full pipeline archive.
 
 | Analysis | Key outputs | Expected headline |
 |---|---|---|
@@ -21,7 +23,7 @@ A complete run ends with `All R2 checks passed.` It regenerates and verifies Tab
 | Table F.10 | `r2_joint_summary.csv`, `outputs/r2_strengthener_summary.json` | Variable vs constant dispersion (38.7%; gap 16.9 pp) |
 | Table F.11 | `table_f11_joint.csv` | Joint adverse corner 13.2% (22/30 seeds) |
 
-Provenance checksums for the three frozen inputs are in `SHA256SUMS`. Manual script order (if not using `run_all.py`): `rescore.py` → `r2_additive_saturation_d4.py` → `plot_histogram.py` → `r2_adverse_and_saturation_audit.py`.
+Provenance checksums for the three frozen inputs are in `SHA256SUMS` and match the editorial package. Manual script order (if not using `run_all.py`): `rescore.py` → `r2_additive_saturation_d4.py` → `plot_histogram.py` → `r2_adverse_and_saturation_audit.py`.
 
 ## Repository layout
 
@@ -75,12 +77,12 @@ The command prints the archived pooled leave-one-source-out diffusivity R² on n
 
 ## Revision 2 checks (R2)
 
-The self-contained revision-2 audit package lives in `r2_revision_checks/`. It rescores the archived matched candidate pools and regenerates Table D.4 / F.11 companions and Figure 4c without re-running NSGA-II.
+The self-contained revision-2 audit package lives in `r2_revision_checks/`. It is the editorial R2 code package: the same scripts, tables, Figure 4c files, README, and `SHA256SUMS`. It rescores the archived matched candidate pools and regenerates Table D.4 / F.11 companions and Figure 4c without re-running NSGA-II.
 
 ```bash
 cd r2_revision_checks
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 python run_all.py
 ```
 
-A complete run ends with `All R2 checks passed.` Checksums for deposited inputs are listed in `r2_revision_checks/SHA256SUMS`.
+A complete run ends with `All R2 checks passed.` Package instructions, expected results, and checksums are in [`r2_revision_checks/README.md`](r2_revision_checks/README.md) and `r2_revision_checks/SHA256SUMS`.

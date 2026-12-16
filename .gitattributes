@@ -1,0 +1,9 @@
+# Keep the editorial R2 deposit byte-identical, including its line endings.
+r2_revision_checks/** -text
+/plot_histogram.py -text
+/R2_saturation.png -text
+/R2_saturation.svg -text
+/SHA256SUMS -text
+/engineering_worked_example.json -text
+/outputs/r2_strengthener_summary.json -text
+/outputs/r2_strengthener_tables.csv -text
