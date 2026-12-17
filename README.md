@@ -52,7 +52,7 @@ Provenance checksums for the three frozen inputs are in `SHA256SUMS` and match t
 
 The production scripts read the CSV deposit (`ASTM_C1556_n540.csv` / `chloride.csv` / `astm_with_source.csv`). The `.xlsx` workbook is a human-readable companion copy of the curated corpus; it is not required to run the checks above.
 
-Missing compressive strengths for fly-ash and/or slag mixtures were filled with an auxiliary UCI Age-28 model before analysis; silica-fume and metakaolin rows with missing strength were not filled that way. See `data/README_DATA_DEPOSIT.txt`.
+Missing compressive strengths for ordinary Portland cement mixtures, alone or with fly ash and/or slag, were filled with an auxiliary UCI Age-28 model before analysis (64 records from 11 sources: 47 with fly ash and/or slag and 17 plain OPC); silica-fume and metakaolin rows with missing strength were not filled that way. See `data/README_DATA_DEPOSIT.txt`.
 
 The 24-source companion diagnostic that removes the dominant source **before** retraining is `code/loso_exclude_dominant.py` → `outputs/rev2_loso24_*` (pooled R² ≈ 0.220).
 
